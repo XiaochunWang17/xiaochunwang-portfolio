@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>试玩 · 王笑纯</title>
+<style>
+:root{
+  --ink:#14233A; --ink-soft:#667083; --seal:#C23A31; --blue:#1F4265;
+  --line:rgba(20,35,58,.12);
+  --serif:"Songti SC","STSong","Noto Serif SC",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --mono:"SF Mono","Menlo","Cascadia Code","Courier New",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  min-height:100vh; display:flex; flex-direction:column;
+  background:
+    radial-gradient(58vw 46vh at 50% -12%, rgba(255,255,255,.92), transparent 60%),
+    radial-gradient(40vw 40vh at 86% 98%, rgba(31,66,101,.05), transparent 64%),
+    linear-gradient(180deg,#FCFCFA 0%, #F4F3EE 100%);
+  color:var(--ink); font-family:var(--serif); -webkit-font-smoothing:antialiased;
+}
+.top{ display:flex; align-items:center; justify-content:space-between; padding:20px clamp(20px,5vw,56px); }
+.back{ font-family:var(--sans); font-size:13px; letter-spacing:2px; color:var(--ink-soft); text-decoration:none; }
+.back:hover{ color:var(--ink); }
+.top .who{ font-family:var(--mono); font-size:12px; letter-spacing:3px; color:var(--ink-soft); }
+
+/* 顶部一小排风铃 */
+.strip{ position:relative; height:140px; }
+#chimes{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+.strip .pluck{ position:absolute; right:clamp(20px,5vw,56px); bottom:6px; font-family:var(--sans); font-size:11px; letter-spacing:2px; color:var(--ink-soft); pointer-events:none; }
+
+/* 中间游戏框：主体 */
+main{ flex:1; display:grid; place-items:start center; padding:14px clamp(20px,5vw,56px) 70px; }
+.frame{ width:min(940px,96vw); border:1px solid var(--line); border-radius:20px; overflow:hidden; background:#fff; box-shadow:0 30px 70px rgba(20,35,58,.16); }
+.frame .bar{ display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; padding:16px 22px; border-bottom:1px solid var(--line); }
+.frame .bar .t{ font-size:22px; letter-spacing:3px; }
+.frame .bar .t small{ font-family:var(--sans); font-size:12px; letter-spacing:1px; color:var(--ink-soft); margin-left:12px; }
+.frame .bar a.itch{ font-family:var(--sans); font-size:12.5px; letter-spacing:1.5px; color:#fff; background:var(--ink); border-radius:8px; padding:9px 16px; text-decoration:none; transition:background .2s,transform .2s; }
+.frame .bar a.itch:hover{ background:var(--blue); transform:translateY(-1px); }
+
+.screen{ position:relative; aspect-ratio:16/10; background:#0E1B30; }
+.screen iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+.cover{ position:absolute; inset:0; display:grid; place-items:center; text-align:center; cursor:pointer; color:#fff;
+  background:linear-gradient(160deg,var(--g1),var(--g2)); transition:filter .3s; text-decoration:none; }
+.cover:hover{ filter:brightness(1.05); }
+.cover h2{ font-size:clamp(36px,6vw,58px); letter-spacing:8px; font-weight:600; }
+.cover .start{ margin-top:22px; font-family:var(--sans); font-size:14px; letter-spacing:5px;
+  border:1.6px solid rgba(255,255,255,.78); border-radius:28px; padding:13px 34px; display:inline-block; transition:transform .2s,background .2s; }
+.cover:hover .start{ transform:translateY(-2px); background:rgba(255,255,255,.16); }
+.cover .tip{ position:absolute; bottom:16px; left:0; right:0; font-family:var(--sans); font-size:11px; letter-spacing:1px; color:rgba(255,255,255,.78); }
+
+.notice{ padding:78px 30px; text-align:center; }
+.notice .badge{ font-family:var(--sans); font-size:12px; letter-spacing:3px; color:#fff; padding:8px 18px; border-radius:22px; }
+.notice h2{ font-size:clamp(30px,5vw,44px); letter-spacing:6px; margin:22px 0 12px; }
+.notice p{ font-family:var(--sans); font-size:14.5px; color:var(--ink-soft); max-width:30em; margin:0 auto; line-height:1.85; }
+
+@media(max-width:680px){ .strip{ height:112px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./index.html" onclick="if(history.length>1){history.back();return false;}">← 返回作品集</a>
+  <span class="who">XIAOCHUN WANG · PLAY</span>
+</header>
+
+<section class="strip">
+  <canvas id="chimes"></canvas>
+  <span class="pluck">拨动檐下文字 · 如风过铃</span>
+</section>
+
+<main id="main"><div class="frame" id="frame"></div></main>
+
+<script>
+(function(){
+  var games={
+    taoyuan:{ title:'误入桃源', sub:'点击解谜 · 国风悬疑', phrase:'归路在忘',
+              url:'https://vvc17.itch.io/peach-blossom-spring', accent:'#C23A31', g1:'#FFB9C9', g2:'#C23A31' },
+    maoliu:{ title:'猫猫物流中心', sub:'休闲放置 · 猫猫打包', phrase:'猫猫消除',
+             url:'https://vvc17.itch.io/cat-packing-co', g1:'#FCE7B8', g2:'#F2C12E', bg:'#FFF8E1' },
+    bieyuan:{ title:'栖雪别院', sub:'本格密室 · 古典推理', phrase:'雪夜无声',
+              status:'重制中', accent:'#1F4265', note:'新版试玩链接准备中，旧链接：https://xiaochunwang17.github.io/xixue-manor/' },
+    xiaoyuan:{ title:'小院', sub:'生活日常 · 休息模拟', phrase:'围炉煮茶',
+              status:'开发中', accent:'#4F8A6E', note:'打包中的小游戏即将上线。完成后这里直接载入试玩。' }
+  };
+  function param(k){ try{ return new URLSearchParams(location.search).get(k); }catch(e){ return null; } }
+  var g=games[param('game')]||games.taoyuan;
+  
+
+  /* —— 游戏框 —— */
+  var frame=document.getElementById('frame');
+  if(g.url){
+    frame.innerHTML='<div class="bar"><div class="t">'+g.title+'<small>'+g.sub+'</small></div></div>'+
+      '<div class="screen"><a class="cover" href="'+g.url+'" target="_blank" rel="noopener" style="--g1:'+g.g1+';--g2:'+g.g2+'">'+
+      '<div><h2>'+g.title+'</h2><span class="start">▶ 打开试玩 ↗</span></div>'+
+      '<div class="tip">将在 itch.io 打开</div></a></div>';
+  } else {
+    frame.innerHTML='<div class="notice"><span class="badge" style="background:'+g.accent+'">'+g.status+'</span>'+
+      '<h2>'+g.title+'</h2><p>'+g.note+'</p></div>';
+  }
+
+  /* —— 顶部小风铃（verlet）—— */
+  var canvas=document.getElementById('chimes'); var ctx=null; try{ ctx=canvas.getContext('2d'); }catch(e){}
+  if(!ctx) return;
+  var reduce=false; try{ reduce=matchMedia('(prefers-reduced-motion:reduce)').matches; }catch(e){}
+  var dpr=Math.min(window.devicePixelRatio||1,2), W=0,H=0, chars=[], fontSize=30;
+  var mouse={x:0,y:0,px:0,active:false}, grab=null, t=0, accent=g.accent;
+
+  function size(){
+    var r=canvas.getBoundingClientRect(); W=Math.max(1,r.width); H=Math.max(1,r.height);
+    canvas.width=W*dpr; canvas.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); build();
+  }
+  function build(){
+    var gl=g.phrase.split(''); fontSize=Math.max(22,Math.min(34,H*0.26));
+    var gap=fontSize*1.7, x0=W/2-(gl.length-1)*gap/2, ay=H*0.16;
+    chars=gl.map(function(ch,i){
+      var len=H*0.42 + (i%2?H*0.16:0);
+      var bx=x0+i*gap, by=ay+len;
+      return { ch:ch, ax:bx, ay:ay, len:len, x:bx, y:by, px:bx, py:by, grab:false };
+    });
+  }
+  function step(){
+    var grav=0.42, damp=0.99, breeze=Math.sin(t*0.0009)*0.04+Math.sin(t*0.0021+1.3)*0.025;
+    for(var i=0;i<chars.length;i++){ var c=chars[i]; if(c.grab){ c.px=c.x; c.py=c.y; continue; }
+      var vx=(c.x-c.px)*damp, vy=(c.y-c.py)*damp; c.px=c.x; c.py=c.y;
+      var wind=breeze;
+      if(mouse.active){ var dx=c.x-mouse.x, dy=c.y-mouse.y, d=Math.sqrt(dx*dx+dy*dy)||1;
+        if(d<70){ var f=1-d/70; wind+=(mouse.x-mouse.px)*0.12*f; vx+=(dx/d)*f*0.5; } }
+      c.x+=vx+wind; c.y+=vy+grav;
+      for(var k=0;k<3;k++){ var ddx=c.x-c.ax, ddy=c.y-c.ay, dd=Math.sqrt(ddx*ddx+ddy*ddy)||1, df=(dd-c.len)/dd; c.x-=ddx*df; c.y-=ddy*df; }
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.strokeStyle='rgba(20,35,58,.14)'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(W*0.18,chars.length?chars[0].ay-1:20); ctx.lineTo(W*0.82,chars.length?chars[0].ay-1:20); ctx.stroke();
+    for(var i=0;i<chars.length;i++){ var c=chars[i];
+      ctx.strokeStyle='rgba(20,35,58,.24)'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(c.ax,c.ay); ctx.lineTo(c.x,c.y); ctx.stroke();
+      var ang=Math.atan2(c.x-c.ax,c.y-c.ay);
+      ctx.save(); ctx.translate(c.x,c.y); ctx.rotate(ang);
+      ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.font='600 '+fontSize+'px "Songti SC","STSong",serif';
+      ctx.fillStyle=c.grab?accent:'rgba(20,35,58,.9)'; ctx.shadowColor='rgba(20,35,58,.1)'; ctx.shadowBlur=7; ctx.shadowOffsetY=3;
+      ctx.fillText(c.ch,0,0); ctx.restore();
+    }
+  }
+  function loop(){ t+=16; if(!reduce){ step(); step(); } draw(); requestAnimationFrame(loop); }
+  function pos(e){ var r=canvas.getBoundingClientRect(); var p=e.touches?e.touches[0]:e; return {x:p.clientX-r.left,y:p.clientY-r.top}; }
+  function dn(e){ var p=pos(e); mouse.x=mouse.px=p.x; mouse.y=p.y; mouse.active=true; var b=null,bd=9999;
+    for(var i=0;i<chars.length;i++){ var c=chars[i], d=Math.hypot(c.x-p.x,c.y-p.y); if(d<fontSize&&d<bd){bd=d;b=c;} } if(b){ b.grab=true; grab=b; } }
+  function mv(e){ var p=pos(e); mouse.px=mouse.x; mouse.x=p.x; mouse.y=p.y; mouse.active=true; if(grab){ grab.x=p.x; grab.y=p.y; } }
+  function up(){ if(grab){ grab.grab=false; grab=null; } }
+  canvas.addEventListener('mousedown',dn); window.addEventListener('mousemove',mv); window.addEventListener('mouseup',up);
+  canvas.addEventListener('mouseleave',function(){ mouse.active=false; });
+  canvas.addEventListener('touchstart',function(e){ dn(e); },{passive:true});
+  canvas.addEventListener('touchmove',function(e){ mv(e); },{passive:true});
+  canvas.addEventListener('touchend',up);
+  window.addEventListener('resize',size);
+  size(); loop();
+})();
+</script>
+</body>
+</html>

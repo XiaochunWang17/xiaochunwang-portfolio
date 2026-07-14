@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>王笑纯 · Portfolio</title>
+<link rel="stylesheet" href="./css/site.css">
+</head>
+<body>
+<canvas id="rainCanvas"></canvas>
+
+<header class="topbar">
+  <div class="logo" data-view="home"><div class="logo-seal">集</div><div class="logo-text">XIAOCHUN WANG</div></div>
+  <button class="menu-btn" id="menuBtn" aria-label="菜单">&#8801;</button>
+  <nav class="nav" id="nav">
+    <a data-view="works">Works</a>
+    <a data-view="archive">Archive</a>
+    <a data-view="writing">Writing</a>
+    <a data-view="analysis">analysis</a>
+    <a data-view="contact">Contact</a>
+  </nav>
+</header>
+
+<button class="pull-lamp" id="pullLamp" type="button" aria-pressed="false" aria-label="Toggle text rain"><span class="cord"></span><span class="handle"></span></button>
+
+<!-- 首页：首屏 + 第二屏 -->
+<main class="view active" id="view-home">
+  <section class="cover">
+    <div class="cover-inner">
+      <div class="kicker">GAME &amp; NARRATIVE DESIGN PORTFOLIO</div>
+      <h1 class="title">PORTFOLIO</h1>
+      <h2 class="name-cn">王笑纯</h2>
+      <div class="name-en">XIAOCHUN WANG</div>
+      <div class="role">游戏策划 · <span>叙事设计</span> · 文案策划</div>
+      <p class="desc">关注文本如何进入玩法：角色如何说话，任务如何分支，世界观如何成为玩家可以选择、误解和回收的系统。</p>
+    </div>
+    <div class="scroll-cue" id="scrollCue"><div class="dot"></div><span>SCROLL TO ENTER</span></div>
+  </section>
+
+  <section class="next-section" id="sw2">
+    <div class="sw2-head"><p class="sw2-kicker">SELECT · 选卡</p><h2 class="sw2-title">插卡，试玩</h2><p class="sw2-sub">左右滑动选卡 · 拖入卡口或点击卡带，进入试玩</p></div>
+    <div class="sw2-stage" id="sw2Stage">
+      <button class="sw2-arrow prev" id="sw2Prev" aria-label="上一张">&lsaquo;</button>
+      <button class="sw2-arrow next" id="sw2Next" aria-label="下一张">&rsaquo;</button>
+     <div class="sw2-fan" id="sw2Fan">
+  <div class="sw2-card" data-game="taoyuan" style="--c1:#FFE3EA;--c2:#FFB9C9;--accent:#C23A31;"><div class="cart"><span class="tab"></span><span class="gno">GAME-01</span><div class="label"><h3>误入<br>桃源</h3><p>点击解谜 · 国风悬疑</p><span class="chip">已发布</span></div><div class="pins"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+  <div class="sw2-card" data-game="maoliu" style="--c1:#FCE7B8;--c2:#F2C12E;--accent:#C8881B;"><div class="cart"><span class="tab"></span><span class="gno">GAME-02</span><div class="label"><h3>猫猫<br>物流</h3><p>解谜放置 · 撸猫打包</p><span class="chip">已发布</span></div><div class="pins"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+  <div class="sw2-card" data-game="bieyuan" style="--c1:#DCEAF4;--c2:#9CC2DC;--accent:#1F4265;"><div class="cart"><span class="tab"></span><span class="gno">GAME-03</span><div class="label"><h3>栖雪<br>别院</h3><p>本格密室 · 古典推理</p><span class="chip">重制中</span></div><div class="pins"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+  <div class="sw2-card" data-game="xiaoyuan" style="--c1:#DCEFE0;--c2:#A9D2B4;--accent:#4F8A6E;"><div class="cart"><span class="tab"></span><span class="gno">GAME-04</span><div class="label"><h3>小院</h3><p>生活模拟 · NPC 阿苔</p><span class="chip">开发中</span></div><div class="pins"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+</div>
+      </div>
+    </div>
+    <div class="sw2-slot" id="sw2Slot"><span class="lbl">&#9662; 拖到此处插卡 &#9662;</span></div>
+    <p class="sw2-hint">&larr; 左右滑动选卡 · 拖进卡口或点击进入试玩 &rarr;</p>
+  </section>
+</main>
+
+<!-- Works -->
+<div class="view" id="view-works"><div class="page">
+  <p class="eyebrow">WORKS · 作品</p><h1 class="h-title">作品总览</h1>
+  <p class="h-sub">游戏点开进入试玩，文字项目进入档案</p>
+  <div class="work-grid">
+    <div class="work-card" data-play="taoyuan"><span class="status s0">已发布</span><span class="no">01</span><h3>误入桃源</h3><p class="meta">点击解谜 · 国风悬疑 · HTML5</p><p class="desc2">重写《桃花源记》为一桩关于遗忘的谜案。沉默不是缺反馈，而是解法本身。</p><span class="enter">进入试玩 →</span></div>
+    <div class="work-card" data-play="bieyuan"><span class="status s1">重制中</span><span class="no">02</span><h3>栖雪别院</h3><p class="meta">本格密室 · 古典推理</p><p class="desc2">古典封闭场景的本格密室，正由 Twine 版重制为点击式解谜。</p><span class="enter">进入试玩 →</span></div>
+    <div class="work-card" data-play="xiaoyuan"><span class="status s2">开发中</span><span class="no">03</span><h3>小院</h3><p class="meta">生活模拟 · Godot · NPC 阿苔</p><p class="desc2">对白随累积的共同经历变化，而非好感度数值。</p><span class="enter">进入试玩 →</span></div>
+    <div class="work-card" data-view="archive"><span class="status s3">世界观</span><span class="no">04</span><h3>阙史</h3><p class="meta">调查叙事 · 世界观设定</p><p class="desc2">一个负责修史的女子，奉命追查一个延续千年的王朝为何灭亡。</p><span class="enter">阅读档案 →</span></div>
+    <div class="work-card" data-view="writing"><span class="status s3" style="background:var(--blue)">文案</span><span class="no">05</span><h3>文案样本</h3><p class="meta">分支对话 · UI / Flavor</p><p class="desc2">沈砚的分支对话、道具/系统文本，与任务钩子生成器。</p><span class="enter">查看文案 →</span></div>
+    <div class="work-card" data-view="analysis"><span class="status s3" style="background:var(--bamboo)">拆解</span><span class="no">06</span><h3>游戏拆解</h3><p class="meta">系统 · 任务 · 叙事</p><p class="desc2">策划视角下对已有游戏的系统与叙事拆解。</p><span class="enter">查看拆解 →</span></div>
+  </div>
+</div></div>
+
+<!-- Archive -->
+<div class="view" id="view-archive">
+  <div class="archive-embed">
+    <iframe id="worldFilesFrame" src="./world-files/index.html" title="世界档案"></iframe>
+  </div>
+</div>
+
+<!-- Writing -->
+<div class="view" id="view-writing"><div class="page">
+  <p class="eyebrow">WRITING SAMPLES</p><h1 class="h-title">文案样本</h1><p class="h-sub">分支对话 · UI / Flavor · 任务钩子</p>
+  <div class="sec-label">分支对话样本</div>
+  <div class="dialogue">
+    <div class="scroll-card"><p class="scene">沈砚 · 起居注房</p><p class="base">"你问的是案子，还是你想从案子里得到的答案？"</p>
+      <button class="opt on" data-opt="0"><span class="ol">A</span>"我只想知道真相。"</button>
+      <button class="opt" data-opt="1"><span class="ol">B</span>"我想知道是谁该负责。"</button>
+      <button class="opt" data-opt="2"><span class="ol">C</span>"如果真相无用呢？"</button>
+      <div class="reply" id="dlgReply"></div></div>
+    <div class="design-note"><h5>设计说明</h5><p>三个选项指向不同立场——求真、追责、虚无——每条回复都暴露沈砚对"记录"的态度，并解锁不同线索线。选项不消失，可反复切换，便于演示分支结构。</p><p style="margin-top:12px;">数值（信任/防备/兴趣）不是好感度，而是"她愿意向你展示哪一面"的开关。</p></div>
+  </div>
+  <div class="sec-label">UI / Flavor Text</div>
+  <div class="ftabs" id="ftabs"><button class="ftab on" data-fl="fl0">道具描述</button><button class="ftab" data-fl="fl1">任务日志</button><button class="ftab" data-fl="fl2">系统提示</button><button class="ftab" data-fl="fl3">成就名</button></div>
+  <div class="fbody">
+    <div class="fpane on" id="fl0"><p class="use">用途 · 道具描述</p><p class="ft">被涂改的起居注</p><p class="fx">纸页边缘发硬，像是被雪水浸过。被抹去的不是字，而是一整段无人愿意承认的停顿。</p></div>
+    <div class="fpane" id="fl1"><p class="use">用途 · 任务日志</p><p class="ft">那一页</p><p class="fx">你已经找到被删去的那一页。现在的问题是：删去它的人，是否比默许它被删去的人更有罪？</p></div>
+    <div class="fpane" id="fl2"><p class="use">用途 · 系统提示</p><p class="ft">系统</p><p class="fx">沈砚记下了你的沉默。</p></div>
+    <div class="fpane" id="fl3"><p class="use">用途 · 成就名</p><p class="ft">满朝皆见</p><p class="fx">看见，与承认看见之间，隔着整座朝堂。</p></div>
+  </div>
+  <div class="sec-label">词条组装 · 任务钩子生成器</div>
+  <div class="asm"><div id="asmRows"></div><div class="asm-foot"><button class="btn solid" id="asmGen">组装任务钩子</button><button class="btn ghost" id="asmRand">随机一组</button></div><div class="asm-out" id="asmOut"><p class="ot">QUEST HOOK</p><p class="oq" id="asmText"></p></div></div>
+</div></div>
+
+<!-- 拆解 -->
+<div class="view" id="view-analysis"><div class="page">
+  <p class="eyebrow">GAME ANALYSIS</p><h1 class="h-title">游戏拆解</h1><p class="h-sub">系统、任务与叙事分析</p>
+  <div class="filters" id="anaFilters"><button class="filt on" data-f="all">全部</button><button class="filt" data-f="narr">叙事</button><button class="filt" data-f="quest">任务</button><button class="filt" data-f="sys">系统</button><button class="filt" data-f="copy">文案</button></div>
+  <div class="ana-grid" id="anaGrid"></div>
+</div></div>
+
+<!-- Contact -->
+<div class="view" id="view-contact"><div class="page">
+  <p class="eyebrow">CONTACT</p><h1 class="h-title">联系</h1>
+  <div class="contact-card"><div>
+    <h3>王笑纯</h3><p class="en">XIAOCHUN WANG</p>
+    <p class="blurb">游戏策划 / 叙事设计 / 文案策划。擅长把古典文本拆成可玩的系统：角色文本、任务分支、世界观设定与可玩原型。</p>
+    <div class="want"><i>游戏策划</i><i>叙事策划</i><i>文案策划</i><i>交互叙事</i></div>
+    <div class="ways"><p><b>邮箱</b>xiaochun.wang9@outlook.com</p><p><b>微信</b>Icelandlli</p><p><b>简历</b><span>PDF 待补充</span></p></div>
+  </div><div class="contact-seal">笑純</div></div>
+</div></div>
+
+<footer class="site-footer"><span>Based in Seoul</span><i class="dot"></i><span>Game &amp; Narrative Design</span><i class="dot"></i><span>Portfolio 2026</span></footer>
+
+<script src="./js/site.js"></script>
+</body>
+</html>
